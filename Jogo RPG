@@ -1,0 +1,137 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Personagem {
+protected:
+    string nome;
+    int vida;
+    int vidaMaxima;
+
+public:
+    Personagem(string n, int v) : nome(n), vida(v), vidaMaxima(v) {}
+
+    string getNome() const { return nome; }
+    int getVida() const { return vida; }
+
+    void receberDano(int dano) {
+        vida -= dano;
+        if (vida < 0) vida = 0;
+        cout << nome << " sofreu " << dano << " de dano! Vida restante: " << vida << endl;
+    }
+
+    void atacar() {
+        cout << nome << " fez um ataque basico." << endl;
+    }
+
+    void atacarDasSombras() {
+        cout << nome << " ataca das sombras!" << endl;
+    }
+
+    bool estaVivo() const {
+        if (vida > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+private:
+    int furtilidade;
+
+    public:
+        int getFurtividade() const { return furtilidade; }
+
+        void setFurtividade(int f) { furtilidade = f; }
+};
+
+class Guerreiro : public Personagem {
+    private:
+        int forca;
+    
+    public:
+        Guerreiro(string n, int v, int f) : Personagem(n, v), forca(f) {}
+    
+        void atacar(Personagem& alvo) {
+            cout << nome << " brande a sua espada com forca " << forca << "!" << endl;
+            alvo.receberDano(this->forca);
+        }
+    
+        void gritoDeGuerra() {
+            cout << nome << " grita: POR SPARTA!!" << endl;
+        }
+    };
+    
+class Mago : public Personagem {
+    private:
+        int magia;
+    
+    public:
+        Mago(string n, int v, int m) : Personagem(n, v), magia(m) {}
+    
+        void atacar() {
+            cout << nome << " lanca uma bola de fogo com poder " << magia << "!" << endl;
+        }
+    
+        void curar() {
+            vida += 10;
+            if (vida > vidaMaxima) vida = vidaMaxima;
+            cout << nome << " curou-se. Vida atual: " << vida << endl;
+        }
+    };
+
+    class Ladino : public Personagem {
+        private:
+            int agilidade;
+
+        public:
+            Ladino(string n, int v, int a) : Personagem(n, v), agilidade(a) {}
+
+            void atacar() {
+                cout << nome << " ataca rapidamente com agilidade " << agilidade << "!" << endl;
+            }
+
+            void esconder() {
+                cout << nome << " desaparece nas sombras com furtividade " << getFurtividade() << "!" << endl;
+            }
+        };
+
+    int main() {
+        cout << "--- INICIO DA BATALHA ---" << endl;
+
+        Guerreiro g1("Thor", 100, 20);
+        Mago m1("Gandalf", 60, 35);
+        Ladino l1("Rogue", 80, 15);
+
+        cout << "O guerreiro " << g1.getNome() << " entrou na arena." << endl;
+        cout << "O mago " << m1.getNome() << " entrou na arena." << endl;
+        cout << "O ladino " << l1.getNome() << " entrou na arena." << endl;
+
+        cout << "\n--- COMBATE ---" << endl;
+
+        if (g1.estaVivo()) {
+            g1.atacar(m1);
+        } else {
+            cout << g1.getNome() << " está morto e não pode atacar." << endl;
+        }
+        g1.gritoDeGuerra();
+
+        m1.receberDano(20);
+
+        if (m1.estaVivo()) {
+            m1.atacar();
+        } else {
+            cout << m1.getNome() << " está morto e não pode atacar." << endl;
+        }
+        m1.curar();
+
+        l1.setFurtividade(18);
+        if (l1.estaVivo()) {
+            l1.atacar();
+        } else {
+            cout << l1.getNome() << " está morto e não pode atacar." << endl;
+        }
+        l1.esconder();
+
+        return 0;
+    }
